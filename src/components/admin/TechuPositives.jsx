@@ -1,7 +1,7 @@
 // src/components/admin/TechuPositives.jsx
 import React, { useState, useEffect } from 'react';
-import { RefreshCw, TrendingUp, Users, BookOpen, Award, CheckCircle } from 'lucide-react';
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, Legend } from 'recharts';
+import { RefreshCw, TrendingUp, Users, BookOpen, Award } from 'lucide-react';
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar } from 'recharts';
 import { runPositivesAndImprovements, getLatestInternalAnalytics } from '../../agents/analyticsAgent';
 import toast from 'react-hot-toast';
 

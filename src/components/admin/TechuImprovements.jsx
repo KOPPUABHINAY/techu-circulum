@@ -1,8 +1,7 @@
 // src/components/admin/TechuImprovements.jsx
 import React, { useState, useEffect } from 'react';
-import { AlertCircle, ArrowRight, Zap, RefreshCw } from 'lucide-react';
-import { runPositivesAndImprovements, getLatestInternalAnalytics } from '../../agents/analyticsAgent';
-import toast from 'react-hot-toast';
+import { AlertCircle, ArrowRight, Zap } from 'lucide-react';
+import { getLatestInternalAnalytics } from '../../agents/analyticsAgent';
 
 const PRIORITY_COLORS = {
   critical: 'var(--danger)',
@@ -18,7 +17,6 @@ const PRIORITY_BG = {
 
 const TechuImprovements = () => {
   const [data, setData] = useState(null);
-  const [running, setRunning] = useState(false);
 
   const loadData = async () => {
     const latest = await getLatestInternalAnalytics();

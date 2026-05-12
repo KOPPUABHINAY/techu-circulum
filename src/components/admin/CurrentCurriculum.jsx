@@ -26,7 +26,7 @@ const CurrentCurriculum = () => {
     setLoading(false);
   };
 
-  useEffect(() => { fetchCurricula(); }, [activeTab]);
+  useEffect(() => { fetchCurricula(); }, [activeTab]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleGenerate = async () => {
     setGenerating(true);
