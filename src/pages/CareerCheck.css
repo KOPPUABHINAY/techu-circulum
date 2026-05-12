@@ -1,0 +1,313 @@
+/* src/pages/CareerCheck.css */
+.cc-hero {
+  padding: calc(var(--navbar-height) + 4rem) 0 4rem;
+  background: var(--bg-alt);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.cc-hero-orb { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; }
+.cc-orb-1 { width: 400px; height: 400px; background: var(--primary); opacity: 0.1; top: -100px; left: -100px; }
+.cc-orb-2 { width: 300px; height: 300px; background: var(--accent); opacity: 0.08; bottom: -80px; right: -80px; }
+
+.cc-hero-content { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+
+.cc-hero-title {
+  font-family: var(--font-display);
+  font-size: var(--text-5xl);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: var(--space-4) 0 var(--space-5);
+}
+
+.cc-hero-subtitle {
+  font-size: var(--text-lg);
+  color: var(--text-muted);
+  margin-bottom: var(--space-8);
+}
+
+.cc-steps-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.cc-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.cc-step-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: rgba(172, 55, 133, 0.15);
+  border: 1px solid rgba(172, 55, 133, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+}
+
+.cc-step-arrow { color: var(--border-hover); }
+
+/* Upload */
+.cc-upload-section { padding: var(--space-12) 0; max-width: 640px; margin: 0 auto; }
+
+.cc-drop-zone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-12);
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition-base);
+  background: var(--bg-card);
+  position: relative;
+}
+
+.cc-drop-zone:hover, .cc-drop-zone.drag-over {
+  border-color: var(--primary);
+  background: rgba(172, 55, 133, 0.04);
+  box-shadow: var(--shadow-primary);
+}
+
+.cc-drop-zone.has-file {
+  border-style: solid;
+  border-color: var(--success);
+  cursor: default;
+  padding: var(--space-6);
+}
+
+.cc-drop-inner { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); }
+
+.cc-drop-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(172, 55, 133, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-2);
+}
+
+.cc-drop-icon.error { background: rgba(239, 68, 68, 0.1); }
+
+.cc-file-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.cc-file-icon { width: 50px; height: 50px; border-radius: var(--radius-md); background: rgba(172,55,133,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.cc-file-name { font-weight: 600; color: var(--text-primary); }
+.cc-file-size { font-size: var(--text-xs); color: var(--text-muted); }
+.cc-remove-file { margin-left: auto; background: var(--bg-main); border: 1px solid var(--border); border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-muted); transition: var(--transition-fast); }
+.cc-remove-file:hover { color: var(--danger); border-color: var(--danger); }
+
+/* Results */
+.cc-results-section { padding: var(--space-10) 0; }
+.career-recommendations { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+
+.course-rec-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: var(--transition-base);
+  position: relative;
+}
+
+.course-rec-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--border-hover); }
+.course-rec-card.top-match { border-color: var(--gold); box-shadow: var(--shadow-gold); }
+
+.top-match-label {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  background: var(--gold);
+  color: #0A0E1A;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  z-index: 1;
+}
+
+.rec-header {
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  position: relative;
+}
+
+.rec-match-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.2);
+  color: white;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.rec-body { padding: var(--space-5); }
+
+.rec-skills-section { margin-bottom: var(--space-4); }
+.rec-skills-label { font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--space-2); }
+.rec-skills-row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+.rec-skill-tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+}
+
+.rec-skill-tag.match { background: rgba(16,185,129,0.15); color: var(--success); border: 1px solid rgba(16,185,129,0.3); }
+.rec-skill-tag.learn { background: rgba(245,158,11,0.15); color: var(--gold); border: 1px solid rgba(245,158,11,0.3); }
+
+.rec-careers { margin-bottom: var(--space-4); }
+.rec-career-item { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-xs); color: var(--text-secondary); padding: var(--space-1) 0; }
+
+/* Chart */
+.cc-chart-section { padding: var(--space-10) 0; }
+
+.chart-tabs { display: flex; gap: var(--space-3); margin-bottom: var(--space-6); flex-wrap: wrap; }
+
+.chart-tab {
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.chart-tab:hover { border-color: var(--primary); color: var(--primary); }
+.chart-tab.active { color: white; border: none; }
+
+.chart-wrapper {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+}
+
+/* Suggestion */
+.cc-suggestion-section { padding: var(--space-8) 0 var(--space-16); }
+
+.personal-card {
+  display: flex;
+  gap: var(--space-5);
+  align-items: flex-start;
+  background: var(--bg-card);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-gold);
+}
+
+.personal-card-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  background: rgba(245,158,11,0.15);
+  border: 1px solid rgba(245,158,11,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1024px) { .career-recommendations { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 768px) {
+  .cc-hero-title { font-size: var(--text-3xl); }
+  .career-recommendations { grid-template-columns: 1fr; }
+  .personal-card { flex-direction: column; }
+}
+
+/* ── AI Progress Steps ───────────────────────────────────────────────── */
+.cc-progress-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+}
+
+.cc-progress-step {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-disabled);
+  transition: var(--transition-base);
+}
+
+.cc-progress-step.active {
+  color: var(--primary-light);
+  background: rgba(172, 55, 133, 0.08);
+  border: 1px solid rgba(172, 55, 133, 0.2);
+}
+
+.cc-progress-step.done {
+  color: var(--success);
+}
+
+.cc-progress-icon {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ── Candidate Profile Card ──────────────────────────────────────────── */
+.cc-candidate-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.cc-candidate-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--gradient-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ── Error drop zone variant ─────────────────────────────────────────── */
+.cc-drop-zone.has-error {
+  border-color: var(--danger);
+  background: rgba(239, 68, 68, 0.04);
+  cursor: default;
+}
+

@@ -1,0 +1,133 @@
+/* src/styles/responsive.css */
+
+/* ═══════════════════════════════════════════
+   TABLET — 768px
+═══════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .container { padding: 0 var(--space-5); }
+  .section { padding: var(--space-20) 0; }
+  h1 { font-size: var(--text-4xl); }
+  h2 { font-size: var(--text-3xl); }
+  .section-title { font-size: var(--text-3xl); }
+}
+
+/* ═══════════════════════════════════════════
+   TABLET — 768px
+═══════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .container { padding: 0 var(--space-4); }
+  .section { padding: var(--space-16) 0; }
+  .section-sm { padding: var(--space-12) 0; }
+
+  h1 { font-size: var(--text-3xl); }
+  h2 { font-size: var(--text-2xl); }
+  h3 { font-size: var(--text-xl); }
+  .section-title { font-size: var(--text-2xl); }
+  .section-subtitle { font-size: var(--text-base); }
+
+  /* Navbar */
+  .navbar-links { display: none; }
+  .navbar-mobile-toggle { display: flex; }
+
+  /* Hero */
+  .hero-title { font-size: var(--text-4xl) !important; }
+  .hero-subtitle { font-size: var(--text-base) !important; }
+  .hero-ctas { flex-direction: column; align-items: center; }
+  .hero-ctas .btn { width: 100%; max-width: 300px; justify-content: center; }
+  .hero-stats { grid-template-columns: repeat(2, 1fr); }
+
+  /* Grids */
+  .grid-2 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+
+  /* Course detail layout */
+  .course-detail-layout { flex-direction: column; }
+  .course-sidebar { position: static; width: 100%; order: -1; }
+
+  /* Curriculum */
+  .curriculum-meta-grid { grid-template-columns: repeat(2, 1fr); }
+  .week-grid { grid-template-columns: 1fr; }
+
+  /* Admin */
+  .admin-layout { flex-direction: column; }
+  .admin-sidebar { width: 100%; position: fixed; left: -280px; z-index: 999; transition: var(--transition-base); }
+  .admin-sidebar.open { left: 0; }
+  .admin-main { margin-left: 0; width: 100%; }
+
+  /* Modal */
+  .modal-container { margin: var(--space-4); }
+  .modal-md, .modal-lg, .modal-xl { max-width: 100%; }
+
+  /* Footer */
+  .footer-grid { grid-template-columns: 1fr; gap: var(--space-8); }
+
+  /* Stats bar */
+  .stats-bar-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* How it works */
+  .steps-row { flex-direction: column; }
+  .step-connector { display: none; }
+
+  /* Testimonials */
+  .testimonials-grid { grid-template-columns: 1fr; }
+
+  /* Career check */
+  .career-recommendations { grid-template-columns: 1fr; }
+}
+
+/* ═══════════════════════════════════════════
+   MOBILE — 375px
+═══════════════════════════════════════════ */
+@media (max-width: 480px) {
+  .container { padding: 0 var(--space-4); }
+  .section { padding: var(--space-12) 0; }
+
+  h1 { font-size: var(--text-2xl); }
+  h2 { font-size: var(--text-xl); }
+  .section-title { font-size: var(--text-xl); }
+
+  /* Hero */
+  .hero-title { font-size: var(--text-3xl) !important; }
+  .hero-badge { font-size: 11px !important; padding: 6px 12px !important; }
+  .hero-stats { grid-template-columns: repeat(2, 1fr); gap: var(--space-3); }
+  .hero-stat-number { font-size: var(--text-2xl) !important; }
+
+  /* Grids */
+  .grid-4 { grid-template-columns: 1fr; }
+  .curriculum-meta-grid { grid-template-columns: 1fr; }
+
+  /* Stats section */
+  .stats-section-grid { grid-template-columns: repeat(2, 1fr); }
+  .stats-big-number { font-size: var(--text-4xl) !important; }
+
+  /* Buttons */
+  .btn-lg { padding: var(--space-3) var(--space-6); font-size: var(--text-base); }
+
+  /* Course card */
+  .course-tools-row { gap: var(--space-2); }
+
+  /* Admin sidebar */
+  .admin-sidebar { width: 260px; }
+
+  /* Table: horizontal scroll */
+  .table-wrapper { overflow-x: auto; }
+
+  /* Enroll form */
+  .enroll-name-row { flex-direction: column; }
+}
+
+/* ═══════════════════════════════════════════
+   WIDE — 1440px+
+═══════════════════════════════════════════ */
+@media (min-width: 1440px) {
+  .container { max-width: 1380px; }
+}
+
+/* ═══════════════════════════════════════════
+   PRINT
+═══════════════════════════════════════════ */
+@media print {
+  .navbar, .footer, .admin-sidebar { display: none; }
+  body { background: white; color: black; }
+}
